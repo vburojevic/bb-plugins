@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="64 64 384 384" fill="#1f2430">
+  <!-- Revyl's marketplace icon is its full-color app tile (a PNG), which the
+       index cannot recolor. This is the same mark the plugin shows in bb:
+       two chevrons around a diamond, drawn in one ink. -->
+  <path d="M219 117 80 256l139 139 37-37-102-102 102-102z"/>
+  <path d="m293 117 139 139-139 139-37-37 102-102-102-102z"/>
+  <path d="m256 191 65 65-65 65-65-65z"/>
+</svg>

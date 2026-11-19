@@ -6,10 +6,10 @@
 
 <h1 align="center">bb plugins</h1>
 
-<p align="center"><b>11 plugins for <a href="https://getbb.app">bb</a>, the agent IDE.</b><br>Each one is in the BB Community marketplace and installs with one command.</p>
+<p align="center"><b>12 plugins for <a href="https://getbb.app">bb</a>, the agent IDE.</b><br>Each one is in the BB Community marketplace and installs with one command.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/plugins-11-57606a?style=flat-square" alt="11 plugins">
+<img src="https://img.shields.io/badge/plugins-12-57606a?style=flat-square" alt="12 plugins">
 <a href="https://github.com/get-bb/marketplace"><img src="https://img.shields.io/badge/BB%20Community-marketplace-57606a?style=flat-square" alt="Listed in the BB Community marketplace"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-57606a?style=flat-square" alt="MIT license"></a>
 </p>
@@ -57,6 +57,29 @@ Tracks every Xcode build and test on the machine with no per-project configurati
 </td>
 <td width="50%" valign="top">
 
+<a href="https://github.com/vburojevic/bb-plugin-revyl"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-revyl/HEAD/assets/screenshots/hero-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-revyl/HEAD/assets/screenshots/hero.png" width="100%" alt="A bb thread with Test on Revyl on: the agent's test results and cloud device pinned in its reply, and the iPhone live in the Revyl device pane beside the chat."></picture></a>
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="icons/revyl-dark.svg"><img src="icons/revyl.svg" width="20" height="20" align="top" alt=""></picture> [Revyl](https://github.com/vburojevic/bb-plugin-revyl) <a href="https://github.com/vburojevic/bb-plugin-revyl/releases/latest"><img src="https://img.shields.io/github/v/release/vburojevic/bb-plugin-revyl?style=flat-square&label=&color=57606a" alt="Latest Revyl release" align="top"></a>
+
+Builds and tests your iOS app on Revyl's cloud from a bb thread, with the agent's cloud device live beside the chat. Unofficial.
+
+```sh
+bb plugin install revyl
+```
+
+<details>
+<summary>More about Revyl</summary>
+
+Builds and tests your iOS apps on Revyl's cloud from a bb thread, with the agent's cloud device live beside the chat. Turn on Test on Revyl in a thread's composer and its Claude Code, Codex or Cursor agent builds on Revyl's runners and proves its change with Revyl tests. When the agent starts a cloud device, a side pane opens and streams it live, with each tap and swipe the agent sends. Builds and test runs show live above the composer, and each run's report carries its video and steps. The agent pins its test results and device screenshots in its reply. Needs a Revyl account with device minutes and the Revyl CLI on the bb server's machine. Verified on iOS; Android is not verified yet. Unofficial; not affiliated with Revyl.
+
+<sub>ios · mobile-testing · ui-testing · e2e-testing · cloud-devices · cloud-builds</sub>
+</details>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
 <a href="https://github.com/vburojevic/bb-plugin-handoff"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-handoff/HEAD/assets/screenshots/handoff-panel-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-handoff/HEAD/assets/screenshots/handoff-panel.png" width="100%" alt="The Hand off panel: pick a target agent, a machine, a model and a workspace mode"></picture></a>
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="icons/handoff-dark.svg"><img src="icons/handoff.svg" width="20" height="20" align="top" alt=""></picture> [Handoff](https://github.com/vburojevic/bb-plugin-handoff) <a href="https://github.com/vburojevic/bb-plugin-handoff/releases/latest"><img src="https://img.shields.io/github/v/release/vburojevic/bb-plugin-handoff?style=flat-square&label=&color=57606a" alt="Latest Handoff release" align="top"></a>
@@ -76,8 +99,6 @@ Moves a whole session between agents and machines in both directions: hands a bb
 </details>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-floating-terminal"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-floating-terminal/HEAD/docs/media/dark/hero.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-floating-terminal/HEAD/docs/media/light/hero.png" width="100%" alt="Three shells floating over a bb thread"></picture></a>
@@ -99,6 +120,8 @@ Adds a draggable terminal window over bb, opened from the sidebar footer or Ctrl
 </details>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-floating-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-floating-notes/HEAD/docs/media/dark/hero.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-floating-notes/HEAD/docs/media/light/hero.png" width="100%" alt="The Floating Notes window and three stickies over a bb thread"></picture></a>
@@ -120,8 +143,6 @@ Keep a note beside the work it belongs to, one keystroke from any thread. Notes 
 </details>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-prompts"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-prompts/HEAD/assets/screenshots/queue-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-prompts/HEAD/assets/screenshots/queue.png" width="100%" alt="The prompt queue open in a bb thread, with prompts waiting, one set to auto-send and one booked for a time"></picture></a>
@@ -143,6 +164,8 @@ Stashes prompts you write while an agent is busy and injects, schedules, or auto
 </details>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-prompt-enhancer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-prompt-enhancer/HEAD/assets/screenshots/hero-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-prompt-enhancer/HEAD/assets/screenshots/hero.png" width="100%" alt="A rough one-line draft rewritten into a brief with a Done when list"></picture></a>
@@ -164,8 +187,6 @@ Rewrites the composer draft into a clearer prompt through a hidden bb thread, ke
 </details>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-iris"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-iris/HEAD/docs/hero-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-iris/HEAD/docs/hero-light.png" width="100%" alt="Iris cards in a bb chat"></picture></a>
@@ -187,6 +208,8 @@ Turns agent replies into live cards you can use: charts, test runs, decisions, p
 </details>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-linear"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-linear/HEAD/assets/readme/panel-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-linear/HEAD/assets/readme/panel.png" width="100%" alt="The Linear panel in bb, listing issues"></picture></a>
@@ -208,8 +231,6 @@ Linear inside bb — a list-first issue browser, inbox, and create dialog served
 </details>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-pets"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-pets/HEAD/docs/media/hero-dark.gif"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-pets/HEAD/docs/media/hero.gif" width="100%" alt="The pet walks along the top of the composer, hops down, crosses to the sidebar and calls out the thread that just failed"></picture></a>
@@ -231,6 +252,8 @@ Adds a pixel companion to the BB window that mirrors your fleet, walks to thread
 </details>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-ayu"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-ayu/HEAD/assets/screenshots/hero-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-ayu/HEAD/assets/screenshots/hero-light.png" width="100%" alt="Ayu Light, Ayu Dark and Ayu Mirage side by side"></picture></a>
@@ -252,8 +275,6 @@ Adds the three ayu themes (Light, Dark and Mirage) and a settings panel that swi
 </details>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/vburojevic/bb-plugin-cortado"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vburojevic/bb-plugin-cortado/HEAD/assets/full/thread-dark.png"><img src="https://raw.githubusercontent.com/vburojevic/bb-plugin-cortado/HEAD/assets/full/thread-light.png" width="100%" alt="One bb thread in Cortado. The chat shows a reply with a list, a table and a TypeScript block."></picture></a>
@@ -275,7 +296,6 @@ Neutral graphite with warm orange and amber, in light and dark. Three palettes: 
 </details>
 
 </td>
-<td width="50%"></td>
 </tr>
 </table>
 

@@ -53,6 +53,16 @@
       <text x="122" y="399" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Xcode</text>
     </g>
     <g class="m" style="animation-delay:0.47s">
+      <circle cx="1064" cy="300" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
+      <svg x="1053" y="289" width="22" height="22" viewBox="64 64 384 384" fill="#1f2430">
+  
+  <path d="M219 117 80 256l139 139 37-37-102-102 102-102z"/>
+  <path d="m293 117 139 139-139 139-37-37 102-102-102-102z"/>
+  <path d="m256 191 65 65-65 65-65-65z"/>
+</svg>
+      <text x="1094" y="305" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Revyl</text>
+    </g>
+    <g class="m" style="animation-delay:0.59s">
       <circle cx="1000" cy="112" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="989" y="101" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2430" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
@@ -63,7 +73,7 @@
 </svg>
       <text x="1030" y="117" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Handoff</text>
     </g>
-    <g class="m" style="animation-delay:0.59s">
+    <g class="m" style="animation-delay:0.71s">
       <circle cx="900" cy="402" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="889" y="391" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2430" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   
@@ -75,7 +85,7 @@
 </svg>
       <text x="930" y="407" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Floating Terminal</text>
     </g>
-    <g class="m" style="animation-delay:0.71s">
+    <g class="m" style="animation-delay:0.83s">
       <circle cx="860" cy="214" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="849" y="203" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2430" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 5a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 5v8.8L14.3 21H5.5A2.5 2.5 0 0 1 3 18.5Z" />
@@ -85,7 +95,7 @@
 </svg>
       <text x="890" y="219" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Floating Notes</text>
     </g>
-    <g class="m" style="animation-delay:0.83s">
+    <g class="m" style="animation-delay:0.95s">
       <circle cx="352" cy="418" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="341" y="407" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2430" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 3.5h14"/>
@@ -96,7 +106,7 @@
 </svg>
       <text x="382" y="423" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Prompts</text>
     </g>
-    <g class="m" style="animation-delay:0.95s">
+    <g class="m" style="animation-delay:1.07s">
       <circle cx="770" cy="488" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="759" y="477" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2430" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   
@@ -107,12 +117,12 @@
 </svg>
       <text x="740" y="493" text-anchor="end" font-size="15" font-weight="600" fill="#1f2430">Prompt Enhancer</text>
     </g>
-    <g class="m" style="animation-delay:1.07s">
+    <g class="m" style="animation-delay:1.19s">
       <circle cx="388" cy="262" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="377" y="251" width="22" height="22" viewBox="0 0 64 64" fill="#1f2430"><path d="M43.499 23.701L43.499 58.623A29 29 0 0 0 59.787 23.701ZM40.299 43.499L5.377 43.499A29 29 0 0 0 40.299 59.787ZM20.501 40.299L20.501 5.377A29 29 0 0 0 4.213 40.299ZM23.701 20.501L58.623 20.501A29 29 0 0 0 23.701 4.213Z"/></svg>
       <text x="418" y="267" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Iris</text>
     </g>
-    <g class="m" style="animation-delay:1.19s">
+    <g class="m" style="animation-delay:1.31s">
       <circle cx="520" cy="112" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="509" y="101" width="22" height="22" viewBox="0 0 24 24" fill="#1f2430">
   
@@ -123,7 +133,7 @@
 </svg>
       <text x="550" y="117" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Linear</text>
     </g>
-    <g class="m" style="animation-delay:1.31s">
+    <g class="m" style="animation-delay:1.43s">
       <circle cx="620" cy="432" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="609" y="421" width="22" height="22" viewBox="0 0 24 24" fill="#1f2430">
   
@@ -135,7 +145,7 @@
 </svg>
       <text x="650" y="437" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Pets</text>
     </g>
-    <g class="m" style="animation-delay:1.43s">
+    <g class="m" style="animation-delay:1.55s">
       <circle cx="92" cy="448" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="81" y="437" width="22" height="22" viewBox="0 0 24 24" fill="#1f2430">
   
@@ -145,7 +155,7 @@
 </svg>
       <text x="122" y="453" text-anchor="start" font-size="15" font-weight="600" fill="#1f2430">Ayu</text>
     </g>
-    <g class="m" style="animation-delay:1.55s">
+    <g class="m" style="animation-delay:1.67s">
       <circle cx="92" cy="502" r="21" fill="#ffffff" stroke="#1f2430" stroke-width="1.5"/>
       <svg x="81" y="491" width="22" height="22" viewBox="0 0 24 24" fill="#1f2430">
   

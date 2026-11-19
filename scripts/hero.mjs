@@ -20,7 +20,8 @@ export const SPOTS = {
   'pets':              { x: 620, y: 432, label: 'Pets', anchor: 'start', dx: 30, dy: 5 },
   'handoff':           { x: 1000, y: 112, label: 'Handoff', anchor: 'start', dx: 30, dy: 5 },
   'floating-notes':    { x: 860, y: 214, label: 'Floating Notes', anchor: 'start', dx: 30, dy: 5 },
-  'floating-terminal': { x: 900, y: 402, label: 'Floating Terminal', anchor: 'start', dx: 30, dy: 5 }
+  'floating-terminal': { x: 900, y: 402, label: 'Floating Terminal', anchor: 'start', dx: 30, dy: 5 },
+  'revyl':             { x: 1064, y: 300, label: 'Revyl', anchor: 'start', dx: 30, dy: 5 }
 }
 
 const PALETTE = {

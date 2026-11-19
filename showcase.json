@@ -52,5 +52,10 @@
     "shot": "assets/full/thread-light.png",
     "dark": "assets/full/thread-dark.png",
     "alt": "One bb thread in Cortado. The chat shows a reply with a list, a table and a TypeScript block."
+  },
+  "revyl": {
+    "shot": "assets/screenshots/hero.png",
+    "dark": "assets/screenshots/hero-dark.png",
+    "alt": "A bb thread with Test on Revyl on: the agent's test results and cloud device pinned in its reply, and the iPhone live in the Revyl device pane beside the chat."
   }
 }
