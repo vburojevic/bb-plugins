@@ -1,14 +1,10 @@
-[
-  "xcode",
-  "revyl",
-  "handoff",
-  "floating-terminal",
-  "floating-notes",
-  "prompts",
-  "prompt-enhancer",
-  "iris",
-  "linear",
-  "pets",
-  "ayu",
-  "cortado"
-]
+{
+  "featured": "iris",
+  "sections": [
+    { "title": "Build and test", "plugins": ["xcode", "revyl"] },
+    { "title": "Sessions and issues", "plugins": ["handoff", "linear"] },
+    { "title": "Floating windows", "plugins": ["floating-terminal", "floating-notes"] },
+    { "title": "Composer", "plugins": ["prompts", "prompt-enhancer"] },
+    { "title": "Look and feel", "plugins": ["ayu", "cortado", "pets"] }
+  ]
+}

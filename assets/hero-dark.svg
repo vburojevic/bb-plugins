@@ -1,48 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="A bb window with each plugin shown where it lives in bb">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" width="960" height="496" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="A bb window with each plugin shown where it lives in bb">
   <style>
-    .m { animation: in .5s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: center; }
-    @keyframes in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .m { animation: in .45s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: center; }
+    @keyframes in { from { opacity: 0; transform: translateY(5px) } to { opacity: 1; transform: none } }
     @media (prefers-reduced-motion: reduce) { .m { animation: none } }
   </style>
+  <defs>
+    <clipPath id="window"><rect x="20" y="20" width="920" height="440" rx="16"/></clipPath>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.45"/></filter>
+    <filter id="rest" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.27"/></filter>
+  </defs>
 
   <!-- window -->
-  <rect x="40" y="40" width="1200" height="520" rx="18" fill="none" stroke="#3d444d" stroke-width="2"/>
-  <line x1="40" y1="84" x2="1240" y2="84" stroke="#3d444d" stroke-width="2"/>
-  <circle cx="68" cy="62" r="6" fill="#3d444d"/><circle cx="90" cy="62" r="6" fill="#3d444d"/><circle cx="112" cy="62" r="6" fill="#3d444d"/>
+  <rect x="20" y="20" width="920" height="440" rx="16" fill="#0d1117" filter="url(#rest)"/>
+  <g clip-path="url(#window)">
+    <!-- sidebar: threads, then what plugins add at its foot -->
+    <rect x="20" y="20" width="192" height="440" fill="#151b23"/>
+    <circle cx="44" cy="44" r="5" fill="#3d444d"/><circle cx="62" cy="44" r="5" fill="#3d444d"/><circle cx="80" cy="44" r="5" fill="#3d444d"/>
+    <circle cx="46" cy="88" r="3.5" fill="#3d444d"/><rect x="58" y="84" width="112" height="8" rx="4" fill="#262c36"/><rect x="32" y="101" width="168" height="30" rx="8" fill="#262c36"/><circle cx="46" cy="116" r="3.5" fill="#3d444d"/><rect x="58" y="112" width="92" height="8" rx="4" fill="#3d444d"/><circle cx="46" cy="144" r="3.5" fill="#3d444d"/><rect x="58" y="140" width="124" height="8" rx="4" fill="#262c36"/><circle cx="46" cy="172" r="3.5" fill="#3d444d"/><rect x="58" y="168" width="80" height="8" rx="4" fill="#262c36"/><circle cx="46" cy="200" r="3.5" fill="#3d444d"/><rect x="58" y="196" width="104" height="8" rx="4" fill="#262c36"/><circle cx="46" cy="228" r="3.5" fill="#3d444d"/><rect x="58" y="224" width="96" height="8" rx="4" fill="#262c36"/>
+    <line x1="36" y1="266" x2="196" y2="266" stroke="#3d444d" stroke-width="1.5"/>
+    <rect x="38" y="426" width="12" height="12" rx="3.5" fill="#3d444d"/><rect x="60" y="426" width="12" height="12" rx="3.5" fill="#3d444d"/><rect x="82" y="426" width="12" height="12" rx="3.5" fill="#3d444d"/>
+    <line x1="212" y1="20" x2="212" y2="460" stroke="#3d444d" stroke-width="1.5"/>
 
-  <!-- sidebar: threads, then plugin panels at the foot -->
-  <line x1="260" y1="84" x2="260" y2="560" stroke="#3d444d" stroke-width="2"/>
-  <rect x="68" y="112" width="150" height="8" rx="4" fill="#262c36"/><rect x="68" y="140" width="120" height="8" rx="4" fill="#262c36"/><rect x="68" y="168" width="160" height="8" rx="4" fill="#262c36"/><rect x="68" y="196" width="100" height="8" rx="4" fill="#262c36"/><rect x="68" y="224" width="140" height="8" rx="4" fill="#262c36"/><rect x="68" y="252" width="112" height="8" rx="4" fill="#262c36"/>
-  <line x1="60" y1="360" x2="240" y2="360" stroke="#3d444d" stroke-width="2"/>
+    <!-- thread header -->
+    <line x1="212" y1="64" x2="940" y2="64" stroke="#3d444d" stroke-width="1.5"/>
+    <rect x="232" y="38" width="120" height="8" rx="4" fill="#3d444d"/>
 
-  <!-- thread header -->
-  <line x1="260" y1="140" x2="1240" y2="140" stroke="#3d444d" stroke-width="2"/>
-  <rect x="290" y="108" width="180" height="8" rx="4" fill="#262c36"/>
+    <!-- chat: a message, a reply, then an Iris card -->
+    <rect x="484" y="84" width="160" height="32" rx="12" fill="#262c36"/>
+    <rect x="236" y="128" width="210" height="8" rx="4" fill="#262c36"/><rect x="236" y="144" width="160" height="8" rx="4" fill="#262c36"/>
+    <rect x="236" y="172" width="312" height="150" rx="12" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+    <rect x="256" y="204" width="36" height="6" rx="3" fill="#262c36"/><rect x="256" y="216" width="56" height="9" rx="4.5" fill="#3d444d"/>
+    <rect x="348" y="204" width="36" height="6" rx="3" fill="#262c36"/><rect x="348" y="216" width="56" height="9" rx="4.5" fill="#3d444d"/>
+    <rect x="440" y="204" width="36" height="6" rx="3" fill="#262c36"/><rect x="440" y="216" width="56" height="9" rx="4.5" fill="#3d444d"/>
+    <polygon points="256,290 296,281 336,285 376,266 416,270 456,252 496,256 528,240 528,304 256,304" fill="#262c36" opacity=".7"/>
+    <line x1="256" y1="304" x2="528" y2="304" stroke="#3d444d" stroke-width="1.5"/>
+    <polyline points="256,290 296,281 336,285 376,266 416,270 456,252 496,256 528,240" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="528" cy="240" r="3.5" fill="#c9d1d9"/>
 
-  <!-- chat: one message, then an Iris card -->
-  <rect x="520" y="170" width="280" height="44" rx="12" fill="#262c36"/>
-  <rect x="360" y="232" width="380" height="132" rx="12" fill="none" stroke="#3d444d" stroke-width="2"/>
-  <polyline points="430,340 480,316 530,328 580,292 630,302 680,268 716,280" fill="none" stroke="#3d444d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- composer -->
+    <rect x="236" y="380" width="344" height="64" rx="14" fill="#0d1117" stroke="#3d444d" stroke-width="1.5"/>
+    <rect x="254" y="398" width="150" height="8" rx="4" fill="#262c36"/>
+    <circle cx="261" cy="424" r="7" fill="none" stroke="#3d444d" stroke-width="1.5"/><rect x="278" y="420" width="60" height="8" rx="4" fill="#262c36"/>
 
-  <!-- composer, with the queue chip above it -->
-  <rect x="300" y="452" width="500" height="72" rx="16" fill="none" stroke="#c9d1d9" stroke-width="2"/>
-  <rect x="326" y="484" width="210" height="8" rx="4" fill="#262c36"/>
-  <rect x="326" y="400" width="190" height="36" rx="18" fill="none" stroke="#3d444d" stroke-width="2"/>
-
-  <!-- side panel -->
-  <line x1="960" y1="84" x2="960" y2="560" stroke="#3d444d" stroke-width="2"/>
-  <rect x="990" y="196" width="200" height="8" rx="4" fill="#262c36"/><rect x="990" y="224" width="160" height="8" rx="4" fill="#262c36"/><rect x="990" y="252" width="180" height="8" rx="4" fill="#262c36"/>
+    <!-- side panel: a cloud device, with the tap the agent just sent -->
+    <line x1="664" y1="20" x2="664" y2="460" stroke="#3d444d" stroke-width="1.5"/>
+    <rect x="680" y="31" width="70" height="22" rx="7" fill="#262c36"/>
+    <rect x="758" y="31" width="56" height="22" rx="7" fill="none" stroke="#3d444d" stroke-width="1.5"/>
+    <rect x="762" y="92" width="104" height="194" rx="18" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+    <rect x="774" y="122" width="80" height="54" rx="8" fill="#262c36"/>
+    <rect x="774" y="188" width="64" height="8" rx="4" fill="#262c36"/><rect x="774" y="204" width="48" height="8" rx="4" fill="#262c36"/>
+    <circle cx="836" cy="236" r="10" fill="none" stroke="#c9d1d9" stroke-width="1.5"/><circle cx="836" cy="236" r="3.5" fill="#c9d1d9"/>
+    <rect x="796" y="272" width="36" height="4" rx="2" fill="#3d444d"/>
+  </g>
+  <rect x="20" y="20" width="920" height="440" rx="16" fill="none" stroke="#3d444d" stroke-width="1.5"/>
 
   <!-- floating windows over the thread -->
-  <rect x="824" y="178" width="196" height="150" rx="10" fill="#0d1117" stroke="#c9d1d9" stroke-width="2"/>
-  <rect x="848" y="250" width="140" height="8" rx="4" fill="#262c36"/><rect x="848" y="276" width="110" height="8" rx="4" fill="#262c36"/><rect x="848" y="302" width="128" height="8" rx="4" fill="#262c36"/>
-  <rect x="864" y="364" width="300" height="168" rx="10" fill="#0d1117" stroke="#c9d1d9" stroke-width="2"/>
-  <text x="888" y="460" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#9198a1">$ npm test</text>
-  <text x="888" y="488" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#9198a1">✓ 146 passed</text>
+  <rect x="568" y="152" width="172" height="112" rx="10" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5" filter="url(#lift)"/>
+  <rect x="584" y="184" width="10" height="10" rx="3" fill="#c9d1d9"/><rect x="604" y="185" width="104" height="8" rx="4" fill="#3d444d"/>
+  <rect x="584.75" y="206.75" width="8.5" height="8.5" rx="2.5" fill="none" stroke="#9198a1" stroke-width="1.5"/><rect x="604" y="207" width="84" height="8" rx="4" fill="#262c36"/>
+  <rect x="584.75" y="228.75" width="8.5" height="8.5" rx="2.5" fill="none" stroke="#9198a1" stroke-width="1.5"/><rect x="604" y="229" width="116" height="8" rx="4" fill="#262c36"/>
+  <rect x="612" y="312" width="272" height="124" rx="10" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5" filter="url(#lift)"/>
+  <text x="630" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9198a1">$ npm test</text>
+  <text x="630" y="380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9198a1">✓ 146 passed</text>
+  <text x="630" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9198a1">$</text><rect x="646" y="391" width="8" height="14" rx="1.5" fill="#9198a1"/>
 
-    <g class="m" style="animation-delay:0.35s">
-      <circle cx="92" cy="394" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="81" y="383" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g class="m" style="animation-delay:0.30s">
+      <rect x="250" y="157" width="66" height="30" rx="15" fill="#c9d1d9" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="259" y="164" width="16" height="16" viewBox="0 0 64 64" fill="#0d1117"><path d="M43.499 23.701L43.499 58.623A29 29 0 0 0 59.787 23.701ZM40.299 43.499L5.377 43.499A29 29 0 0 0 40.299 59.787ZM20.501 40.299L20.501 5.377A29 29 0 0 0 4.213 40.299ZM23.701 20.501L58.623 20.501A29 29 0 0 0 23.701 4.213Z"/></svg>
+      <text x="282" y="177" font-size="14" font-weight="600" fill="#0d1117" textLength="21" lengthAdjust="spacing">Iris</text>
+    </g>
+    <g class="m" style="animation-delay:0.39s">
+      <rect x="36" y="288" width="87" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="45" y="295" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
   <rect x="3" y="7" width="18" height="13" rx="2"/>
@@ -50,32 +79,43 @@
   <path d="M15 13h6"/>
   <path d="M9 11h6v4H9z"/>
 </svg>
-      <text x="122" y="399" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Xcode</text>
+      <text x="68" y="308" font-size="14" font-weight="600" fill="#c9d1d9" textLength="42" lengthAdjust="spacing">Xcode</text>
     </g>
-    <g class="m" style="animation-delay:0.47s">
-      <circle cx="1064" cy="300" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="1053" y="289" width="22" height="22" viewBox="64 64 384 384" fill="#c9d1d9">
+    <g class="m" style="animation-delay:0.48s">
+      <rect x="748" y="77" width="83" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="757" y="84" width="16" height="16" viewBox="64 64 384 384" fill="#c9d1d9">
   
   <path d="M219 117 80 256l139 139 37-37-102-102 102-102z"/>
   <path d="m293 117 139 139-139 139-37-37 102-102-102-102z"/>
   <path d="m256 191 65 65-65 65-65-65z"/>
 </svg>
-      <text x="1094" y="305" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Revyl</text>
+      <text x="780" y="97" font-size="14" font-weight="600" fill="#c9d1d9" textLength="38" lengthAdjust="spacing">Revyl</text>
     </g>
-    <g class="m" style="animation-delay:0.59s">
-      <circle cx="1000" cy="112" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="989" y="101" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g class="m" style="animation-delay:0.57s">
+      <rect x="553" y="27" width="97" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="562" y="34" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="m16 3 4 4-4 4"/>
   <path d="M20 7H4"/>
   <path d="m8 21-4-4 4-4"/>
   <path d="M4 17h16"/>
 </svg>
-      <text x="1030" y="117" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Handoff</text>
+      <text x="585" y="47" font-size="14" font-weight="600" fill="#c9d1d9" textLength="52" lengthAdjust="spacing">Handoff</text>
     </g>
-    <g class="m" style="animation-delay:0.71s">
-      <circle cx="900" cy="402" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="889" y="391" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <g class="m" style="animation-delay:0.66s">
+      <rect x="366" y="27" width="88" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="375" y="34" width="16" height="16" viewBox="0 0 24 24" fill="#c9d1d9">
+  
+  <g stroke="#c9d1d9" stroke-width="2.2" fill="none">
+    <circle cx="12" cy="12" r="8.6"/>
+    <path d="M12 7.2 A 4.8 4.8 0 0 1 12 16.8 Z" fill="#c9d1d9" stroke="none"/>
+  </g>
+</svg>
+      <text x="398" y="47" font-size="14" font-weight="600" fill="#c9d1d9" textLength="43" lengthAdjust="spacing">Linear</text>
+    </g>
+    <g class="m" style="animation-delay:0.75s">
+      <rect x="624" y="297" width="162" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="633" y="304" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   
   <rect x="2.75" y="4.75" width="18.5" height="14.5" rx="3"/>
   <path d="M2.75 9.25h18.5"/>
@@ -83,59 +123,63 @@
   <path d="M7 12.75l2 2-2 2"/>
   <path d="M12.25 16.75h4.75"/>
 </svg>
-      <text x="930" y="407" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Floating Terminal</text>
+      <text x="656" y="317" font-size="14" font-weight="600" fill="#c9d1d9" textLength="117" lengthAdjust="spacing">Floating Terminal</text>
     </g>
-    <g class="m" style="animation-delay:0.83s">
-      <circle cx="860" cy="214" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="849" y="203" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <g class="m" style="animation-delay:0.84s">
+      <rect x="580" y="137" width="142" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="589" y="144" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 5a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 5v8.8L14.3 21H5.5A2.5 2.5 0 0 1 3 18.5Z" />
   <path d="M21 13.8h-4.7a2 2 0 0 0-2 2V21" />
   <path d="M7.5 8.5h9" />
   <path d="M7.5 12.3h5.5" />
 </svg>
-      <text x="890" y="219" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Floating Notes</text>
+      <text x="612" y="157" font-size="14" font-weight="600" fill="#c9d1d9" textLength="97" lengthAdjust="spacing">Floating Notes</text>
     </g>
-    <g class="m" style="animation-delay:0.95s">
-      <circle cx="352" cy="418" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="341" y="407" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g class="m" style="animation-delay:0.93s">
+      <rect x="236" y="340" width="101" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="245" y="347" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 3.5h14"/>
   <path d="M5 8h9"/>
   <path d="M12 12.5v6"/>
   <path d="m9 15.5 3 3 3-3"/>
   <rect x="2.5" y="19" width="19" height="2.5" rx="1.25"/>
 </svg>
-      <text x="382" y="423" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Prompts</text>
+      <text x="268" y="360" font-size="14" font-weight="600" fill="#c9d1d9" textLength="56" lengthAdjust="spacing">Prompts</text>
     </g>
-    <g class="m" style="animation-delay:1.07s">
-      <circle cx="770" cy="488" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="759" y="477" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <g class="m" style="animation-delay:1.02s">
+      <rect x="410" y="408" width="160" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="419" y="415" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M3.25 6h8.25"/>
   <path d="M3.25 12h17.5"/>
   <path d="M3.25 18h13.5"/>
   <path d="M18.25 2.25q0 3.5 3.5 3.5-3.5 0-3.5 3.5 0-3.5-3.5-3.5 3.5 0 3.5-3.5Z" fill="#c9d1d9"/>
 </svg>
-      <text x="740" y="493" text-anchor="end" font-size="15" font-weight="600" fill="#c9d1d9">Prompt Enhancer</text>
+      <text x="442" y="428" font-size="14" font-weight="600" fill="#c9d1d9" textLength="115" lengthAdjust="spacing">Prompt Enhancer</text>
     </g>
-    <g class="m" style="animation-delay:1.19s">
-      <circle cx="388" cy="262" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="377" y="251" width="22" height="22" viewBox="0 0 64 64" fill="#c9d1d9"><path d="M43.499 23.701L43.499 58.623A29 29 0 0 0 59.787 23.701ZM40.299 43.499L5.377 43.499A29 29 0 0 0 40.299 59.787ZM20.501 40.299L20.501 5.377A29 29 0 0 0 4.213 40.299ZM23.701 20.501L58.623 20.501A29 29 0 0 0 23.701 4.213Z"/></svg>
-      <text x="418" y="267" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Iris</text>
-    </g>
-    <g class="m" style="animation-delay:1.31s">
-      <circle cx="520" cy="112" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="509" y="101" width="22" height="22" viewBox="0 0 24 24" fill="#c9d1d9">
+    <g class="m" style="animation-delay:1.11s">
+      <rect x="36" y="328" width="71" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="45" y="335" width="16" height="16" viewBox="0 0 24 24" fill="#c9d1d9">
   
-  <g stroke="#c9d1d9" stroke-width="2.2" fill="none">
-    <circle cx="12" cy="12" r="8.6"/>
-    <path d="M12 7.2 A 4.8 4.8 0 0 1 12 16.8 Z" fill="#c9d1d9" stroke="none"/>
-  </g>
+  <circle cx="12" cy="6.9" r="4.35"/>
+  <circle cx="6.6" cy="16.35" r="4.35"/>
+  <circle cx="17.4" cy="16.35" r="4.35"/>
 </svg>
-      <text x="550" y="117" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Linear</text>
+      <text x="68" y="348" font-size="14" font-weight="600" fill="#c9d1d9" textLength="26" lengthAdjust="spacing">Ayu</text>
     </g>
-    <g class="m" style="animation-delay:1.43s">
-      <circle cx="620" cy="432" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="609" y="421" width="22" height="22" viewBox="0 0 24 24" fill="#c9d1d9">
+    <g class="m" style="animation-delay:1.20s">
+      <rect x="36" y="368" width="97" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="45" y="375" width="16" height="16" viewBox="0 0 24 24" fill="#c9d1d9">
+  
+  <circle cx="10.5" cy="12" r="8.1" fill="none" stroke="#c9d1d9" stroke-width="1.8"/>
+  <rect x="18.4" y="10.5" width="4.4" height="3" rx="1.5"/>
+  <path transform="translate(10.5 12) rotate(-35)" d="M -5 0 A 2.5 2.5 0 0 1 0 0 A 2.5 2.5 0 0 0 5 0 A 5 5 0 0 0 -5 0 Z"/>
+</svg>
+      <text x="68" y="388" font-size="14" font-weight="600" fill="#c9d1d9" textLength="52" lengthAdjust="spacing">Cortado</text>
+    </g>
+    <g class="m" style="animation-delay:1.29s">
+      <rect x="452" y="365" width="76" height="30" rx="15" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
+      <svg x="461" y="372" width="16" height="16" viewBox="0 0 24 24" fill="#c9d1d9">
   
   <ellipse cx="12" cy="15.4" rx="4.6" ry="3.9"/>
   <ellipse cx="6.1" cy="11.6" rx="1.9" ry="2.5" transform="rotate(-18 6.1 11.6)"/>
@@ -143,26 +187,6 @@
   <ellipse cx="9.4" cy="7.6" rx="1.9" ry="2.6" transform="rotate(-8 9.4 7.6)"/>
   <ellipse cx="14.6" cy="7.6" rx="1.9" ry="2.6" transform="rotate(8 14.6 7.6)"/>
 </svg>
-      <text x="650" y="437" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Pets</text>
-    </g>
-    <g class="m" style="animation-delay:1.55s">
-      <circle cx="92" cy="448" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="81" y="437" width="22" height="22" viewBox="0 0 24 24" fill="#c9d1d9">
-  
-  <circle cx="12" cy="6.9" r="4.35"/>
-  <circle cx="6.6" cy="16.35" r="4.35"/>
-  <circle cx="17.4" cy="16.35" r="4.35"/>
-</svg>
-      <text x="122" y="453" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Ayu</text>
-    </g>
-    <g class="m" style="animation-delay:1.67s">
-      <circle cx="92" cy="502" r="21" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.5"/>
-      <svg x="81" y="491" width="22" height="22" viewBox="0 0 24 24" fill="#c9d1d9">
-  
-  <circle cx="10.5" cy="12" r="8.1" fill="none" stroke="#c9d1d9" stroke-width="1.8"/>
-  <rect x="18.4" y="10.5" width="4.4" height="3" rx="1.5"/>
-  <path transform="translate(10.5 12) rotate(-35)" d="M -5 0 A 2.5 2.5 0 0 1 0 0 A 2.5 2.5 0 0 0 5 0 A 5 5 0 0 0 -5 0 Z"/>
-</svg>
-      <text x="122" y="507" text-anchor="start" font-size="15" font-weight="600" fill="#c9d1d9">Cortado</text>
+      <text x="484" y="385" font-size="14" font-weight="600" fill="#c9d1d9" textLength="31" lengthAdjust="spacing">Pets</text>
     </g>
 </svg>

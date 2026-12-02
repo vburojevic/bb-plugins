@@ -1,107 +1,168 @@
-// Draws the README hero: a line drawing of a bb window with every plugin's
-// mark placed where that plugin lives in bb. Monochrome like the icons, theme-
+// Draws the README hero: a bb window with every plugin named where it lives in
+// bb. bb's own chrome is drawn in a light line; what the plugins add is drawn
+// in ink, so the eye lands on the plugins. Monochrome like the icons, theme-
 // aware, with one staggered entrance that respects reduced motion.
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
 
-const W = 1280
-const H = 600
+const W = 960
+const H = 496
 
-// Where each plugin lives, in hero coordinates. Kept beside the drawing so
-// the two can't drift apart.
+// The top-left corner of each plugin's label, in hero coordinates. Kept beside
+// the drawing so the two can't drift apart. A label that names a thing the
+// plugin draws (a card, a window, a device) sits across that thing's top edge.
 export const SPOTS = {
-  'linear':            { x: 520, y: 112, label: 'Linear', anchor: 'start', dx: 30, dy: 5 },
-  'xcode':             { x: 92,  y: 394, label: 'Xcode', anchor: 'start', dx: 30, dy: 5 },
-  'ayu':               { x: 92,  y: 448, label: 'Ayu', anchor: 'start', dx: 30, dy: 5 },
-  'cortado':           { x: 92,  y: 502, label: 'Cortado', anchor: 'start', dx: 30, dy: 5 },
-  'iris':              { x: 388, y: 262, label: 'Iris', anchor: 'start', dx: 30, dy: 5 },
-  'prompts':           { x: 352, y: 418, label: 'Prompts', anchor: 'start', dx: 30, dy: 5 },
-  'prompt-enhancer':   { x: 770, y: 488, label: 'Prompt Enhancer', anchor: 'end', dx: -30, dy: 5 },
-  'pets':              { x: 620, y: 432, label: 'Pets', anchor: 'start', dx: 30, dy: 5 },
-  'handoff':           { x: 1000, y: 112, label: 'Handoff', anchor: 'start', dx: 30, dy: 5 },
-  'floating-notes':    { x: 860, y: 214, label: 'Floating Notes', anchor: 'start', dx: 30, dy: 5 },
-  'floating-terminal': { x: 900, y: 402, label: 'Floating Terminal', anchor: 'start', dx: 30, dy: 5 },
-  'revyl':             { x: 1064, y: 300, label: 'Revyl', anchor: 'start', dx: 30, dy: 5 }
+  'iris':              { x: 250, y: 157, label: 'Iris' },
+  'linear':            { x: 366, y: 27,  label: 'Linear' },
+  'handoff':           { x: 553, y: 27,  label: 'Handoff' },
+  'xcode':             { x: 36,  y: 288, label: 'Xcode' },
+  'ayu':               { x: 36,  y: 328, label: 'Ayu' },
+  'cortado':           { x: 36,  y: 368, label: 'Cortado' },
+  'prompts':           { x: 236, y: 340, label: 'Prompts' },
+  'pets':              { x: 452, y: 365, label: 'Pets' },
+  'prompt-enhancer':   { x: 410, y: 408, label: 'Prompt Enhancer' },
+  'floating-notes':    { x: 580, y: 137, label: 'Floating Notes' },
+  'floating-terminal': { x: 624, y: 297, label: 'Floating Terminal' },
+  'revyl':             { x: 748, y: 77,  label: 'Revyl' }
 }
 
 const PALETTE = {
-  light: { ink: '#1f2430', line: '#d0d7de', soft: '#eaeef2', muted: '#59636e', paper: '#ffffff' },
-  dark:  { ink: '#c9d1d9', line: '#3d444d', soft: '#262c36', muted: '#9198a1', paper: '#0d1117' }
+  light: { ink: '#1f2430', line: '#d0d7de', soft: '#eaeef2', surface: '#f6f8fa', muted: '#59636e', paper: '#ffffff', shadow: 0.10 },
+  dark:  { ink: '#c9d1d9', line: '#3d444d', soft: '#262c36', surface: '#151b23', muted: '#9198a1', paper: '#0d1117', shadow: 0.45 }
 }
 
-/** Inline a vendored icon as a nested <svg> at (cx, cy), `size` wide. */
-function mark (svgText, cx, cy, size) {
+const PILL = { h: 30, padLeft: 9, icon: 16, gap: 7, padRight: 13, size: 14 }
+
+/**
+ * Estimated width of a label in a semibold system font. An <img> SVG can't
+ * measure text, and each OS draws a different font, so the label is given this
+ * width with textLength: the pill then fits its text on every platform.
+ */
+function textWidth (s, size) {
+  let em = 0
+  for (const ch of s) {
+    if (ch === ' ') em += 0.25
+    else if ('iljI.\''.includes(ch)) em += 0.27
+    else if ('ftr'.includes(ch)) em += 0.36
+    else if ('mw'.includes(ch)) em += 0.86
+    else if ('MW'.includes(ch)) em += 0.88
+    else if (ch >= 'A' && ch <= 'Z') em += 0.68
+    else em += 0.58
+  }
+  return Math.round(em * size)
+}
+
+const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/** Inline an icon as a nested <svg> with its top-left corner at (x, y). */
+function mark (svgText, x, y, size) {
   const open = /<svg\b([^>]*)>/i.exec(svgText)
   const viewBox = /viewBox="([^"]+)"/i.exec(open[1])?.[1] ?? '0 0 24 24'
   const keep = (open[1].match(/\s(fill|stroke|stroke-width|stroke-linecap|stroke-linejoin)="[^"]*"/gi) ?? []).join('')
   const body = svgText.slice(open.index + open[0].length, svgText.lastIndexOf('</svg>'))
     .replace(/<!--[\s\S]*?-->/g, '')
-  const h = size / 2
-  return `<svg x="${cx - h}" y="${cy - h}" width="${size}" height="${size}" viewBox="${viewBox}"${keep}>${body}</svg>`
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${viewBox}"${keep}>${body}</svg>`
 }
 
-export async function hero (iconsDir, ids, theme) {
+/**
+ * @param icons    Map of plugin id to its raw icon SVG, in the order the
+ *                 labels should appear.
+ * @param paint    (svg, color) => the icon recolored in one color.
+ * @param theme    'light' or 'dark'.
+ * @param featured The plugin whose label is filled instead of outlined.
+ */
+export function hero (icons, paint, theme, featured) {
   const c = PALETTE[theme]
   const font = `ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif`
-  const marks = []
+  const mono = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
+
+  const pills = []
   let i = 0
-  for (const id of ids) {
+  for (const [id, svg] of icons) {
     const s = SPOTS[id]
     if (!s) continue
-    const icon = await readFile(join(iconsDir, theme === 'dark' ? `${id}-dark.svg` : `${id}.svg`), 'utf8')
-    marks.push(`
-    <g class="m" style="animation-delay:${(0.35 + i * 0.12).toFixed(2)}s">
-      <circle cx="${s.x}" cy="${s.y}" r="21" fill="${c.paper}" stroke="${c.ink}" stroke-width="1.5"/>
-      ${mark(icon, s.x, s.y, 22)}
-      <text x="${s.x + s.dx}" y="${s.y + s.dy}" text-anchor="${s.anchor}" font-size="15" font-weight="600" fill="${c.ink}">${s.label}</text>
+    const filled = id === featured
+    const tw = textWidth(s.label, PILL.size)
+    const w = PILL.padLeft + PILL.icon + PILL.gap + tw + PILL.padRight
+    const fg = filled ? c.paper : c.ink
+    pills.push(`
+    <g class="m" style="animation-delay:${(0.3 + i * 0.09).toFixed(2)}s">
+      <rect x="${s.x}" y="${s.y}" width="${w}" height="${PILL.h}" rx="${PILL.h / 2}" fill="${filled ? c.ink : c.paper}" stroke="${c.ink}" stroke-width="1.5"/>
+      ${mark(paint(svg, fg), s.x + PILL.padLeft, s.y + (PILL.h - PILL.icon) / 2, PILL.icon)}
+      <text x="${s.x + PILL.padLeft + PILL.icon + PILL.gap}" y="${s.y + PILL.h / 2 + 5}" font-size="${PILL.size}" font-weight="600" fill="${fg}" textLength="${tw}" lengthAdjust="spacing">${xml(s.label)}</text>
     </g>`)
     i++
   }
 
-  const bar = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="8" rx="4" fill="${c.soft}"/>`
+  const bar = (x, y, w, fill = c.soft, h = 8) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}"/>`
+  const thread = (y, w, active = false) =>
+    (active ? `<rect x="32" y="${y - 11}" width="168" height="30" rx="8" fill="${c.soft}"/>` : '') +
+    `<circle cx="46" cy="${y + 4}" r="3.5" fill="${c.line}"/>` + bar(58, y, w, active ? c.line : c.soft)
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${font}" role="img" aria-label="A bb window with each plugin shown where it lives in bb">
   <style>
-    .m { animation: in .5s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: center; }
-    @keyframes in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .m { animation: in .45s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: center; }
+    @keyframes in { from { opacity: 0; transform: translateY(5px) } to { opacity: 1; transform: none } }
     @media (prefers-reduced-motion: reduce) { .m { animation: none } }
   </style>
+  <defs>
+    <clipPath id="window"><rect x="20" y="20" width="920" height="440" rx="16"/></clipPath>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="${c.shadow}"/></filter>
+    <filter id="rest" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="${(c.shadow * 0.6).toFixed(2)}"/></filter>
+  </defs>
 
   <!-- window -->
-  <rect x="40" y="40" width="1200" height="520" rx="18" fill="none" stroke="${c.line}" stroke-width="2"/>
-  <line x1="40" y1="84" x2="1240" y2="84" stroke="${c.line}" stroke-width="2"/>
-  <circle cx="68" cy="62" r="6" fill="${c.line}"/><circle cx="90" cy="62" r="6" fill="${c.line}"/><circle cx="112" cy="62" r="6" fill="${c.line}"/>
+  <rect x="20" y="20" width="920" height="440" rx="16" fill="${c.paper}" filter="url(#rest)"/>
+  <g clip-path="url(#window)">
+    <!-- sidebar: threads, then what plugins add at its foot -->
+    <rect x="20" y="20" width="192" height="440" fill="${c.surface}"/>
+    <circle cx="44" cy="44" r="5" fill="${c.line}"/><circle cx="62" cy="44" r="5" fill="${c.line}"/><circle cx="80" cy="44" r="5" fill="${c.line}"/>
+    ${thread(84, 112)}${thread(112, 92, true)}${thread(140, 124)}${thread(168, 80)}${thread(196, 104)}${thread(224, 96)}
+    <line x1="36" y1="266" x2="196" y2="266" stroke="${c.line}" stroke-width="1.5"/>
+    <rect x="38" y="426" width="12" height="12" rx="3.5" fill="${c.line}"/><rect x="60" y="426" width="12" height="12" rx="3.5" fill="${c.line}"/><rect x="82" y="426" width="12" height="12" rx="3.5" fill="${c.line}"/>
+    <line x1="212" y1="20" x2="212" y2="460" stroke="${c.line}" stroke-width="1.5"/>
 
-  <!-- sidebar: threads, then plugin panels at the foot -->
-  <line x1="260" y1="84" x2="260" y2="560" stroke="${c.line}" stroke-width="2"/>
-  ${bar(68, 112, 150)}${bar(68, 140, 120)}${bar(68, 168, 160)}${bar(68, 196, 100)}${bar(68, 224, 140)}${bar(68, 252, 112)}
-  <line x1="60" y1="360" x2="240" y2="360" stroke="${c.line}" stroke-width="2"/>
+    <!-- thread header -->
+    <line x1="212" y1="64" x2="940" y2="64" stroke="${c.line}" stroke-width="1.5"/>
+    ${bar(232, 38, 120, c.line)}
 
-  <!-- thread header -->
-  <line x1="260" y1="140" x2="1240" y2="140" stroke="${c.line}" stroke-width="2"/>
-  ${bar(290, 108, 180)}
+    <!-- chat: a message, a reply, then an Iris card -->
+    <rect x="484" y="84" width="160" height="32" rx="12" fill="${c.soft}"/>
+    ${bar(236, 128, 210)}${bar(236, 144, 160)}
+    <rect x="236" y="172" width="312" height="150" rx="12" fill="${c.paper}" stroke="${c.ink}" stroke-width="1.5"/>
+    ${bar(256, 204, 36, c.soft, 6)}${bar(256, 216, 56, c.line, 9)}
+    ${bar(348, 204, 36, c.soft, 6)}${bar(348, 216, 56, c.line, 9)}
+    ${bar(440, 204, 36, c.soft, 6)}${bar(440, 216, 56, c.line, 9)}
+    <polygon points="256,290 296,281 336,285 376,266 416,270 456,252 496,256 528,240 528,304 256,304" fill="${c.soft}" opacity=".7"/>
+    <line x1="256" y1="304" x2="528" y2="304" stroke="${c.line}" stroke-width="1.5"/>
+    <polyline points="256,290 296,281 336,285 376,266 416,270 456,252 496,256 528,240" fill="none" stroke="${c.ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="528" cy="240" r="3.5" fill="${c.ink}"/>
 
-  <!-- chat: one message, then an Iris card -->
-  <rect x="520" y="170" width="280" height="44" rx="12" fill="${c.soft}"/>
-  <rect x="360" y="232" width="380" height="132" rx="12" fill="none" stroke="${c.line}" stroke-width="2"/>
-  <polyline points="430,340 480,316 530,328 580,292 630,302 680,268 716,280" fill="none" stroke="${c.line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- composer -->
+    <rect x="236" y="380" width="344" height="64" rx="14" fill="${c.paper}" stroke="${c.line}" stroke-width="1.5"/>
+    ${bar(254, 398, 150)}
+    <circle cx="261" cy="424" r="7" fill="none" stroke="${c.line}" stroke-width="1.5"/>${bar(278, 420, 60)}
 
-  <!-- composer, with the queue chip above it -->
-  <rect x="300" y="452" width="500" height="72" rx="16" fill="none" stroke="${c.ink}" stroke-width="2"/>
-  ${bar(326, 484, 210)}
-  <rect x="326" y="400" width="190" height="36" rx="18" fill="none" stroke="${c.line}" stroke-width="2"/>
-
-  <!-- side panel -->
-  <line x1="960" y1="84" x2="960" y2="560" stroke="${c.line}" stroke-width="2"/>
-  ${bar(990, 196, 200)}${bar(990, 224, 160)}${bar(990, 252, 180)}
+    <!-- side panel: a cloud device, with the tap the agent just sent -->
+    <line x1="664" y1="20" x2="664" y2="460" stroke="${c.line}" stroke-width="1.5"/>
+    <rect x="680" y="31" width="70" height="22" rx="7" fill="${c.soft}"/>
+    <rect x="758" y="31" width="56" height="22" rx="7" fill="none" stroke="${c.line}" stroke-width="1.5"/>
+    <rect x="762" y="92" width="104" height="194" rx="18" fill="${c.paper}" stroke="${c.ink}" stroke-width="1.5"/>
+    <rect x="774" y="122" width="80" height="54" rx="8" fill="${c.soft}"/>
+    ${bar(774, 188, 64)}${bar(774, 204, 48)}
+    <circle cx="836" cy="236" r="10" fill="none" stroke="${c.ink}" stroke-width="1.5"/><circle cx="836" cy="236" r="3.5" fill="${c.ink}"/>
+    ${bar(796, 272, 36, c.line, 4)}
+  </g>
+  <rect x="20" y="20" width="920" height="440" rx="16" fill="none" stroke="${c.line}" stroke-width="1.5"/>
 
   <!-- floating windows over the thread -->
-  <rect x="824" y="178" width="196" height="150" rx="10" fill="${c.paper}" stroke="${c.ink}" stroke-width="2"/>
-  ${bar(848, 250, 140)}${bar(848, 276, 110)}${bar(848, 302, 128)}
-  <rect x="864" y="364" width="300" height="168" rx="10" fill="${c.paper}" stroke="${c.ink}" stroke-width="2"/>
-  <text x="888" y="460" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="${c.muted}">$ npm test</text>
-  <text x="888" y="488" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="${c.muted}">✓ 146 passed</text>
-${marks.join('')}
+  <rect x="568" y="152" width="172" height="112" rx="10" fill="${c.paper}" stroke="${c.ink}" stroke-width="1.5" filter="url(#lift)"/>
+  <rect x="584" y="184" width="10" height="10" rx="3" fill="${c.ink}"/>${bar(604, 185, 104, c.line)}
+  <rect x="584.75" y="206.75" width="8.5" height="8.5" rx="2.5" fill="none" stroke="${c.muted}" stroke-width="1.5"/>${bar(604, 207, 84)}
+  <rect x="584.75" y="228.75" width="8.5" height="8.5" rx="2.5" fill="none" stroke="${c.muted}" stroke-width="1.5"/>${bar(604, 229, 116)}
+  <rect x="612" y="312" width="272" height="124" rx="10" fill="${c.paper}" stroke="${c.ink}" stroke-width="1.5" filter="url(#lift)"/>
+  <text x="630" y="358" font-family="${mono}" font-size="13" fill="${c.muted}">$ npm test</text>
+  <text x="630" y="380" font-family="${mono}" font-size="13" fill="${c.muted}">✓ 146 passed</text>
+  <text x="630" y="402" font-family="${mono}" font-size="13" fill="${c.muted}">$</text><rect x="646" y="391" width="8" height="14" rx="1.5" fill="${c.muted}"/>
+${pills.join('')}
 </svg>
 `
 }

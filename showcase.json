@@ -1,12 +1,31 @@
 {
+  "iris": {
+    "shot": "docs/hero-light.webp",
+    "dark": "docs/hero-dark.webp",
+    "alt": "Iris: live, interactive UI in your bb chat. Cards for a migration forecast, a ranked decision and session spend",
+    "link": {
+      "label": "Try it in the web playground",
+      "url": "https://vburojevic.github.io/bb-plugin-iris/"
+    }
+  },
   "xcode": {
     "shot": "docs/screenshots/live-picker.png",
     "alt": "The live simulator with the device picker open"
+  },
+  "revyl": {
+    "shot": "assets/screenshots/hero.png",
+    "dark": "assets/screenshots/hero-dark.png",
+    "alt": "A bb thread with Test on Revyl on: the agent's test results and cloud device pinned in its reply, and the iPhone live in the Revyl device pane beside the chat."
   },
   "handoff": {
     "shot": "assets/screenshots/handoff-panel.png",
     "dark": "assets/screenshots/handoff-panel-dark.png",
     "alt": "The Hand off panel: pick a target agent, a machine, a model and a workspace mode"
+  },
+  "linear": {
+    "shot": "assets/readme/thread.png",
+    "dark": "assets/readme/thread-dark.png",
+    "alt": "A bb thread working on ENG-101: the issue sits above the composer and is open in the side panel"
   },
   "floating-terminal": {
     "shot": "docs/media/light/hero.png",
@@ -19,29 +38,14 @@
     "alt": "The Floating Notes window and three stickies over a bb thread"
   },
   "prompts": {
-    "shot": "assets/screenshots/queue.png",
-    "dark": "assets/screenshots/queue-dark.png",
-    "alt": "The prompt queue open in a bb thread, with prompts waiting, one set to auto-send and one booked for a time"
+    "shot": "assets/hero.png",
+    "dark": "assets/hero-dark.png",
+    "alt": "A bb thread with the Prompts queue open above the composer: three prompts for this thread, one set to auto-send and one booked for a time, with the project and global queues one tab away."
   },
   "prompt-enhancer": {
     "shot": "assets/screenshots/hero.png",
     "dark": "assets/screenshots/hero-dark.png",
     "alt": "A rough one-line draft rewritten into a brief with a Done when list"
-  },
-  "iris": {
-    "shot": "docs/hero-light.png",
-    "dark": "docs/hero-dark.png",
-    "alt": "Iris cards in a bb chat"
-  },
-  "linear": {
-    "shot": "assets/readme/panel.png",
-    "dark": "assets/readme/panel-dark.png",
-    "alt": "The Linear panel in bb, listing issues"
-  },
-  "pets": {
-    "shot": "docs/media/hero.gif",
-    "dark": "docs/media/hero-dark.gif",
-    "alt": "The pet walks along the top of the composer, hops down, crosses to the sidebar and calls out the thread that just failed"
   },
   "ayu": {
     "shot": "assets/screenshots/hero-light.png",
@@ -53,9 +57,9 @@
     "dark": "assets/full/thread-dark.png",
     "alt": "One bb thread in Cortado. The chat shows a reply with a list, a table and a TypeScript block."
   },
-  "revyl": {
-    "shot": "assets/screenshots/hero.png",
-    "dark": "assets/screenshots/hero-dark.png",
-    "alt": "A bb thread with Test on Revyl on: the agent's test results and cloud device pinned in its reply, and the iPhone live in the Revyl device pane beside the chat."
+  "pets": {
+    "shot": "docs/media/hero.gif",
+    "dark": "docs/media/hero-dark.gif",
+    "alt": "The pet walks along the top of the composer, hops down, crosses to the sidebar and calls out the thread that just failed"
   }
 }
